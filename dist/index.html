@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdullah Al Hadi | Premium Digital Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cyber: {
+                bg: '#031417', // Dark cinematic background (Deep Green/Blue mix)
+                bgLight: '#072429', // Glass card container bg
+                primary: '#00f2fe', // Neon Cyan
+                secondary: '#05faa5', // Soft Emerald
+                accent: '#0a192f', // Premium dark blue
+                darker: '#010c0e',
+              },
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              orbitron: ['Orbitron', 'sans-serif'],
+              mono: ['"Fira Code"', 'monospace'],
+            },
+            boxShadow: {
+              'cyan-glow': '0 0 15px rgba(0, 242, 254, 0.35)',
+              'cyan-glow-strong': '0 0 25px rgba(0, 242, 254, 0.6)',
+              'emerald-glow': '0 0 15px rgba(5, 250, 165, 0.35)',
+              'glass-inner': 'inset 0 1px 1px rgba(255, 255, 255, 0.05)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      body {
+        background-color: #031417;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #e2f1f5;
+        overflow-x: hidden;
+      }
+
+      /* Cybertech Grid and Dots Background */
+      .bg-dots {
+        background-image:
+          radial-gradient(rgba(0, 242, 254, 0.06) 1.5px, transparent 1.5px),
+          linear-gradient(rgba(7, 36, 41, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(7, 36, 41, 0.2) 1px, transparent 1px);
+        background-size: 24px 24px, 48px 48px, 48px 48px;
+        background-position: center;
+      }
+
+      /* Glow Effects */
+      .glow-border-cyan {
+        border: 1px solid rgba(0, 242, 254, 0.15);
+        box-shadow: inset 0 0 8px rgba(0, 242, 254, 0.05), 0 0 8px rgba(0, 242, 254, 0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .glow-border-cyan:hover {
+        border-color: rgba(0, 242, 254, 0.45);
+        box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.15), 0 0 15px rgba(0, 242, 254, 0.15);
+      }
+
+      .glow-border-emerald {
+        border: 1px solid rgba(5, 250, 165, 0.15);
+        box-shadow: inset 0 0 8px rgba(5, 250, 165, 0.05), 0 0 8px rgba(5, 250, 165, 0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .glow-border-emerald:hover {
+        border-color: rgba(5, 250, 165, 0.45);
+        box-shadow: inset 0 0 10px rgba(5, 250, 165, 0.15), 0 0 15px rgba(5, 250, 165, 0.15);
+      }
+
+      /* Premium Glassmorphism */
+      .glass-morphic {
+        background: rgba(3, 20, 23, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        box-shadow:
+          0 10px 30px rgba(1, 10, 12, 0.5),
+          inset 0 1px 1px rgba(255, 255, 255, 0.05);
+      }
+
+      .glass-modal {
+        background: rgba(2, 14, 16, 0.9);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(0, 242, 254, 0.15);
+      }
+
+      /* Animated Glowing Orbs in background */
+      .glowing-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.3;
+      }
+
+      /* Custom scrollbars */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #010c0e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #072429;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00f2fe;
+      }
+
+      /* Progress Bar fill animations */
+      .progress-bar-fill {
+        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Mobile hardware acceleration optimize */
+      .optimize-gpu {
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+        perspective: 1000px;
+      }
+
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-dots selection:bg-cyan-500/30 selection:text-white relative min-h-screen overflow-x-hidden optimize-gpu">
+
+    <!-- Glowing Background Orbs -->
+    <div class="glowing-orb w-96 h-96 bg-cyan-500 top-20 -left-20 animate-pulse" style="animation-duration: 8s;"></div>
+    <div class="glowing-orb w-96 h-96 bg-emerald-500 bottom-40 -right-20 animate-pulse" style="animation-duration: 10s;"></div>
+    <div class="glowing-orb w-80 h-80 bg-cyan-400 top-[40%] left-[60%]"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300" id="navbar">
+      <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5">
+        <div class="glass-morphic rounded-2xl px-5 py-3.5 flex justify-between items-center border border-cyan-500/10">
+          <a href="#" class="flex items-center gap-2 group">
+            <div class="w-10 h-10 bg-gradient-to-tr from-cyber-primary to-cyber-secondary rounded-xl flex items-center justify-center text-cyber-darker font-orbitron font-extrabold text-lg group-hover:rotate-6 transition-transform duration-300 shadow-cyan-glow">
+              AH
+            </div>
+            <div class="flex flex-col">
+              <span class="text-white font-orbitron font-bold tracking-wider text-sm leading-none">ABDULLAH</span>
+              <span class="text-cyber-primary font-mono text-[10px] tracking-widest mt-0.5">AL HADI</span>
+            </div>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center gap-7 text-xs font-orbitron font-bold tracking-wider">
+            <a href="#hero" class="text-cyber-primary hover:text-white transition-colors">01. HOME</a>
+            <a href="#about" class="text-slate-300 hover:text-cyber-primary transition-colors">02. ABOUT</a>
+            <a href="#skills" class="text-slate-300 hover:text-cyber-primary transition-colors">03. SKILLS</a>
+            <a href="#portfolio" class="text-slate-300 hover:text-cyber-primary transition-colors">04. PORTFOLIO</a>
+            <a href="#contact" class="text-slate-300 hover:text-cyber-primary transition-colors">05. CONTACT</a>
+          </nav>
+
+          <!-- CTAs -->
+          <div class="flex items-center gap-3">
+            <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-transparent border border-cyber-primary/40 hover:border-cyber-primary text-cyber-primary hover:bg-cyber-primary/10 text-xs font-orbitron font-bold px-4 py-2 rounded-lg transition-all shadow-glass-inner">
+              LAUNCH <i data-lucide="terminal" class="w-4 h-4"></i>
+            </a>
+            <!-- Mobile Menu Btn -->
+            <button class="md:hidden text-slate-300 hover:text-cyber-primary focus:outline-none" id="mobile-menu-btn">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-cyber-darker/95 backdrop-blur-xl flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-all duration-300">
+      <div class="flex justify-between items-center border-b border-cyan-500/10 pb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-gradient-to-tr from-cyber-primary to-cyber-secondary rounded-xl flex items-center justify-center text-cyber-darker font-orbitron font-extrabold text-lg">
+            AH
+          </div>
+          <span class="text-white font-orbitron font-bold">ABDULLAH AL HADI</span>
+        </div>
+        <button id="mobile-menu-close" class="text-slate-400 hover:text-cyber-primary focus:outline-none">
+          <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-6 font-orbitron text-center text-xl font-bold py-10">
+        <a href="#hero" class="mobile-link text-cyber-primary">01. HOME</a>
+        <a href="#about" class="mobile-link text-white hover:text-cyber-primary">02. ABOUT</a>
+        <a href="#skills" class="mobile-link text-white hover:text-cyber-primary">03. SKILLS</a>
+        <a href="#portfolio" class="mobile-link text-white hover:text-cyber-primary">04. PORTFOLIO</a>
+        <a href="#contact" class="mobile-link text-white hover:text-cyber-primary">05. CONTACT</a>
+      </nav>
+
+      <div class="text-center py-4 border-t border-cyan-500/10">
+        <p class="text-xs text-slate-500 font-mono">SYS_STATUS: ACTIVE // HADIPORTFOLIO_V3</p>
+      </div>
+    </div>
+
+
+    <!-- MAIN CONTENT ROOT -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 pt-28 pb-20 font-sans">
+
+      <!-- HERO SECTION -->
+      <section id="hero" class="min-h-[80vh] flex flex-col justify-center py-10 md:py-16 relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-6 text-left order-2 md:order-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/40 border border-cyber-primary/20 rounded-full text-xs font-mono text-cyber-primary">
+              <span class="w-2 h-2 rounded-full bg-cyber-secondary animate-pulse"></span>
+              SYSTEM READY // PORTFOLIO INITIALIZED
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-orbitron tracking-tight leading-none text-white">
+              <span id="hero-title" class="block bg-gradient-to-r from-white via-slate-100 to-cyber-primary bg-clip-text text-transparent">Future Startup Builder & AI Developer</span>
+            </h1>
+
+            <p id="hero-subtitle" class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed font-light">
+              Crafting scalable intelligent models, cinematic brands, and premium web architectures. Pushing the boundaries of marketing, design, and logic code.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-3">
+              <a href="#portfolio" id="hero-cta-primary" class="inline-flex items-center gap-2 bg-gradient-to-r from-cyber-primary to-cyber-secondary hover:brightness-110 text-cyber-darker text-sm font-orbitron font-extrabold tracking-wider px-6 py-3.5 rounded-xl transition-all shadow-cyan-glow">
+                EXPLORE PROJECTS <i data-lucide="layers" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" id="hero-cta-secondary" class="inline-flex items-center gap-2 bg-transparent hover:bg-cyan-950/20 border border-slate-700 hover:border-cyber-primary text-slate-300 hover:text-white text-sm font-orbitron font-extrabold tracking-wider px-6 py-3.5 rounded-xl transition-all">
+                GET IN TOUCH <i data-lucide="send" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Image with Glowing Border -->
+          <div class="md:col-span-5 flex justify-center order-1 md:order-2">
+            <div class="relative group">
+              <!-- Glow Rings -->
+              <div class="absolute -inset-1.5 bg-gradient-to-r from-cyber-primary to-cyber-secondary rounded-3xl blur opacity-30 group-hover:opacity-65 transition duration-1000 group-hover:duration-200"></div>
+              <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden glass-morphic p-1">
+                <img id="hero-img" src="https://picsum.photos/seed/hadi/400/400" alt="Abdullah Al Hadi" class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition duration-500 grayscale group-hover:grayscale-0" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80'">
+                <!-- Cyberpunk visual HUD elements overlay -->
+                <div class="absolute bottom-4 left-4 right-4 bg-cyber-bg/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-cyan-500/20 text-[10px] font-mono flex justify-between text-cyber-primary">
+                  <span>HADI_CORE.sys</span>
+                  <span>LATENCY: 12ms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="py-16 md:py-24 border-t border-cyan-500/10">
+        <div class="space-y-12">
+          <!-- Section title -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-cyber-primary tracking-widest block mb-1">// COGNITIVE OVERVIEW</span>
+              <h2 class="text-3xl font-extrabold font-orbitron text-white tracking-wider flex items-center gap-3">
+                <span class="text-cyber-primary">02.</span> ABOUT ABDULLAH
+              </h2>
+            </div>
+            <div class="h-px bg-cyan-500/10 flex-1 hidden md:block"></div>
+          </div>
+
+          <!-- Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="glass-morphic rounded-2xl p-6 sm:p-8 glow-border-cyan">
+                <h3 class="text-lg font-orbitron font-bold text-cyber-primary mb-4 flex items-center gap-2">
+                  <i data-lucide="cpu" class="w-5 h-5"></i> BIO ARCHITECTURE
+                </h3>
+                <p id="about-bio" class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+                  Highly versatile, tech-driven entrepreneur and software developer. I fuse entry-level marketing strategy, visual arts, and modern logic architecture to deploy elegant scalable digital operations. My goal is to build intelligent platforms that make computing systems more efficient and user-focused.
+                </p>
+              </div>
+            </div>
+
+            <!-- Visual Specializations Cards -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-1 gap-4">
+              <!-- Marketing Core -->
+              <div class="glass-morphic rounded-2xl p-5 glow-border-emerald hover-scale-up">
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/20 text-cyber-secondary rounded-xl flex items-center justify-center shrink-0">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-orbitron font-bold text-white tracking-wider">ENTRY-LEVEL MARKETING</h4>
+                    <p id="about-marketing" class="text-xs text-slate-400 mt-1 leading-relaxed">
+                      Familiar with social channels, data-oriented positioning, conversion funnels, and interactive landing page architectures optimized to captivate audience attention.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Graphic Design Core -->
+              <div class="glass-morphic rounded-2xl p-5 glow-border-cyan hover-scale-up">
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 bg-cyan-500/10 border border-cyan-500/20 text-cyber-primary rounded-xl flex items-center justify-center shrink-0">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-orbitron font-bold text-white tracking-wider">GRAPHIC DESIGN</h4>
+                    <p id="about-design" class="text-xs text-slate-400 mt-1 leading-relaxed">
+                      Deep aesthetic appreciation for high-tech cyber graphics, glassmorphism UI/UX rules, dynamic color schemes, and vector layout blueprints.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Editing Core -->
+              <div class="glass-morphic rounded-2xl p-5 glow-border-cyan hover-scale-up">
+                <div class="flex gap-4 items-start">
+                  <div class="w-10 h-10 bg-cyan-500/10 border border-cyan-500/20 text-cyber-primary rounded-xl flex items-center justify-center shrink-0">
+                    <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-orbitron font-bold text-white tracking-wider">VIDEO EDITING</h4>
+                    <p id="about-video" class="text-xs text-slate-400 mt-1 leading-relaxed">
+                      Seamless post-production, motion graphics layout, modern pacing, color-grading, and high-energy sequence editing for social channels and startup teasers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills" class="py-16 md:py-24 border-t border-cyan-500/10">
+        <div class="space-y-12">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-cyber-primary tracking-widest block mb-1">// WEAPONS & CAPABILITIES</span>
+              <h2 class="text-3xl font-extrabold font-orbitron text-white tracking-wider flex items-center gap-3">
+                <span class="text-cyber-primary">03.</span> SKILL FRAMEWORKS
+              </h2>
+            </div>
+            <div class="h-px bg-cyan-500/10 flex-1 hidden md:block"></div>
+          </div>
+
+          <!-- Skills Categories Grid -->
+          <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Dynamic skills will render here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO/PROJECTS SECTION -->
+      <section id="portfolio" class="py-16 md:py-24 border-t border-cyan-500/10">
+        <div class="space-y-12">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-cyber-primary tracking-widest block mb-1">// PRODUCTION DEPLOYMENTS</span>
+              <h2 class="text-3xl font-extrabold font-orbitron text-white tracking-wider flex items-center gap-3">
+                <span class="text-cyber-primary">04.</span> PROJECT SHOWCASE
+              </h2>
+            </div>
+            <!-- Category Filter Controls -->
+            <div class="flex flex-wrap gap-2 text-xs font-orbitron font-semibold">
+              <button onclick="filterProjects('all')" class="filter-btn px-4 py-2 rounded-lg bg-cyber-primary text-cyber-darker transition-all border border-cyber-primary/20" data-category="all">ALL</button>
+              <button onclick="filterProjects('Web')" class="filter-btn px-4 py-2 rounded-lg bg-cyan-950/40 text-slate-300 hover:text-cyber-primary hover:border-cyber-primary/40 transition-all border border-cyan-500/10" data-category="Web">WEB</button>
+              <button onclick="filterProjects('Design')" class="filter-btn px-4 py-2 rounded-lg bg-cyan-950/40 text-slate-300 hover:text-cyber-primary hover:border-cyber-primary/40 transition-all border border-cyan-500/10" data-category="Design">DESIGN</button>
+              <button onclick="filterProjects('AI')" class="filter-btn px-4 py-2 rounded-lg bg-cyan-950/40 text-slate-300 hover:text-cyber-primary hover:border-cyber-primary/40 transition-all border border-cyan-500/10" data-category="AI">AI</button>
+              <button onclick="filterProjects('Marketing')" class="filter-btn px-4 py-2 rounded-lg bg-cyan-950/40 text-slate-300 hover:text-cyber-primary hover:border-cyber-primary/40 transition-all border border-cyan-500/10" data-category="Marketing">MARKETING</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Projects Grid -->
+          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300 font-sans">
+            <!-- Dynamic project cards will render here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="py-16 md:py-24 border-t border-cyan-500/10">
+        <div class="space-y-12">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-cyber-primary tracking-widest block mb-1">// SECURE TRANSCEIVER CHANNELS</span>
+              <h2 class="text-3xl font-extrabold font-orbitron text-white tracking-wider flex items-center gap-3">
+                <span class="text-cyber-primary">05.</span> CONTACT NETWORK
+              </h2>
+            </div>
+            <div class="h-px bg-cyan-500/10 flex-1 hidden md:block"></div>
+          </div>
+
+          <!-- Grid of Interactive Contact Channels -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+            <!-- WhatsApp -->
+            <a id="contact-whatsapp" href="https://wa.me/8801723257754" target="_blank" rel="noopener noreferrer" class="glass-morphic p-6 rounded-2xl flex flex-col items-center justify-center text-center glow-border-cyan hover-scale-up group">
+              <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 text-cyber-secondary rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-emerald-glow transition-shadow">
+                <i data-lucide="message-square" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[10px] font-mono tracking-widest text-slate-500 mb-1">WHATSAPP CHAT</span>
+              <span class="font-orbitron font-semibold text-white tracking-wider text-sm">+8801723257754</span>
+            </a>
+
+            <!-- Mobile Voice -->
+            <a id="contact-phone" href="tel:+8801723257754" class="glass-morphic p-6 rounded-2xl flex flex-col items-center justify-center text-center glow-border-cyan hover-scale-up group">
+              <div class="w-12 h-12 bg-cyan-500/10 border border-cyan-500/20 text-cyber-primary rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-cyan-glow transition-shadow">
+                <i data-lucide="phone-call" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[10px] font-mono tracking-widest text-slate-500 mb-1">DIRECT TELEPHONY</span>
+              <span class="font-orbitron font-semibold text-white tracking-wider text-sm">+8801723257754</span>
+            </a>
+
+            <!-- Electronic Mail -->
+            <a id="contact-email" href="mailto:abdullahalhadi325@gmail.com" class="glass-morphic p-6 rounded-2xl flex flex-col items-center justify-center text-center glow-border-cyan hover-scale-up group">
+              <div class="w-12 h-12 bg-cyan-500/10 border border-cyan-500/20 text-cyber-primary rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-cyan-glow transition-shadow">
+                <i data-lucide="mail" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[10px] font-mono tracking-widest text-slate-500 mb-1">ELECTRONIC MAIL</span>
+              <span class="font-orbitron font-semibold text-white tracking-wider text-xs truncate max-w-full">abdullahalhadi325@gmail.com</span>
+            </a>
+
+            <!-- Facebook Link -->
+            <a id="contact-facebook" href="https://www.facebook.com/share/19hDWHPCDY/" target="_blank" rel="noopener noreferrer" class="glass-morphic p-6 rounded-2xl flex flex-col items-center justify-center text-center glow-border-cyan hover-scale-up group">
+              <div class="w-12 h-12 bg-blue-600/10 border border-blue-600/20 text-blue-400 rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-cyan-glow transition-shadow">
+                <i data-lucide="facebook" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[10px] font-mono tracking-widest text-slate-500 mb-1">FACEBOOK NETWORK</span>
+              <span class="font-orbitron font-semibold text-white tracking-wider text-sm">Abdullah Al Hadi</span>
+            </a>
+
+            <!-- Instagram Link -->
+            <a id="contact-instagram" href="https://instagram.com/abdullahalhadis" target="_blank" rel="noopener noreferrer" class="glass-morphic p-6 rounded-2xl flex flex-col items-center justify-center text-center glow-border-cyan hover-scale-up group">
+              <div class="w-12 h-12 bg-pink-500/10 border border-pink-500/20 text-pink-400 rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-cyan-glow transition-shadow">
+                <i data-lucide="instagram" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[10px] font-mono tracking-widest text-slate-500 mb-1">INSTAGRAM CHANNEL</span>
+              <span class="font-orbitron font-semibold text-white tracking-wider text-sm">@abdullahalhadis</span>
+            </a>
+
+            <!-- Telegram Link -->
+            <a id="contact-telegram" href="https://t.me/abdullahalhadis" target="_blank" rel="noopener noreferrer" class="glass-morphic p-6 rounded-2xl flex flex-col items-center justify-center text-center glow-border-cyan hover-scale-up group">
+              <div class="w-12 h-12 bg-sky-500/10 border border-sky-500/20 text-sky-400 rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-cyan-glow transition-shadow">
+                <i data-lucide="send" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[10px] font-mono tracking-widest text-slate-500 mb-1">TELEGRAM ENCRYPTED</span>
+              <span class="font-orbitron font-semibold text-white tracking-wider text-sm">t.me/abdullahalhadis</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-cyan-500/10 py-12 relative z-10 glass-morphic">
+      <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div>
+          <!-- Access trigger instructions explicitly highlighted in tooltip/small text so client can use easily -->
+          <button id="footer-brand" class="font-orbitron font-extrabold text-xl tracking-widest text-white hover:text-cyber-primary cursor-default select-none transition-colors duration-300">
+            Abdullah Al Hadi
+          </button>
+          <p class="text-[10px] font-mono text-slate-500 mt-1 uppercase tracking-widest">Double-click title to access master server control</p>
+        </div>
+        <p class="text-xs font-mono text-slate-400">© 2026. All operations synchronized with local core.</p>
+      </div>
+    </footer>
+
+    <!-- ==================== SECURE MODALS & CRUD OVERLAYS ==================== -->
+
+    <!-- SECURE PASSWORD MODAL -->
+    <div id="password-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cyber-darker/90 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-300">
+      <div class="glass-modal max-w-sm w-full rounded-2xl p-6 sm:p-8 space-y-6 shadow-cyan-glow-strong">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 bg-cyan-950/40 border border-cyber-primary/40 text-cyber-primary rounded-xl flex items-center justify-center mx-auto shadow-cyan-glow animate-pulse">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-orbitron font-bold text-lg text-white tracking-wider">ROOT ACCESS AUTHORIZATION</h3>
+          <p class="text-xs text-slate-500 font-mono">SYS_RECRUIT_GATEWAY_V3</p>
+        </div>
+
+        <form id="password-form" class="space-y-4">
+          <div class="space-y-1">
+            <label class="text-[10px] font-mono tracking-widest text-cyber-primary block">ENTER SECURITY KEY</label>
+            <input type="password" id="admin-password-input" placeholder="••••••••••••••" required class="w-full bg-cyber-bg/80 border border-cyan-500/25 focus:border-cyber-primary text-white text-center font-mono py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-cyber-primary shadow-glass-inner">
+          </div>
+          <div id="password-error" class="text-xs text-red-500 font-mono text-center hidden">** AUTHENTICATION REFUSED // KEY REJECTED **</div>
+
+          <div class="flex gap-3">
+            <button type="button" id="password-close" class="w-1/2 py-3 bg-cyan-950/40 border border-slate-700 hover:border-slate-500 text-xs font-orbitron font-bold rounded-xl transition-all">
+              ABORT
+            </button>
+            <button type="submit" class="w-1/2 py-3 bg-gradient-to-r from-cyber-primary to-cyber-secondary text-cyber-darker text-xs font-orbitron font-extrabold rounded-xl transition-all shadow-cyan-glow hover:brightness-110">
+              DECRYPT KEY
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- FULL CRITICAL CRUD ADMIN DASHBOARD OVERLAY -->
+    <div id="admin-dashboard" class="fixed inset-0 z-50 bg-cyber-darker/98 overflow-y-auto hidden">
+      <!-- Dashboard Navbar -->
+      <nav class="sticky top-0 bg-cyber-bg/95 backdrop-blur-xl border-b border-cyan-500/15 py-4 px-4 sm:px-8 flex justify-between items-center z-10 font-sans">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-tr from-cyber-primary to-cyber-secondary rounded-xl flex items-center justify-center text-cyber-darker font-orbitron font-black text-lg">
+            AH
+          </div>
+          <div>
+            <h1 class="text-white font-orbitron font-bold tracking-wider text-xs sm:text-sm">HADI MASTER CONTROL PANEL</h1>
+            <p class="text-[10px] font-mono text-cyber-primary">STATUS: ROOT_DECRYPTED // SYSTEM_WRITE_ENABLED</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="admin-logout-btn" class="bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 text-red-400 text-xs font-orbitron font-bold py-2 px-4 rounded-lg transition-all font-sans">
+            DISCONNECT
+          </button>
+        </div>
+      </nav>
+
+      <!-- Dashboard Main Workspace -->
+      <div class="max-w-5xl mx-auto px-4 py-8 space-y-10 font-sans">
+
+        <!-- SECTION 1: GLOBAL TEXTS & HEADERS -->
+        <section class="glass-morphic rounded-2xl p-6 glow-border-cyan space-y-6">
+          <h2 class="text-lg font-orbitron font-bold text-cyber-primary flex items-center gap-2 border-b border-cyan-500/15 pb-3">
+            <i data-lucide="edit-3" class="w-5 h-5"></i> 1. GLOBAL IDENTITY CONFIGURATION
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1.5 col-span-1 md:col-span-2">
+              <label class="text-xs font-mono text-slate-400">HERO HEADLINE TEXT</label>
+              <input type="text" id="edit-hero-title" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyber-primary text-sm font-light">
+            </div>
+
+            <div class="space-y-1.5 col-span-1 md:col-span-2">
+              <label class="text-xs font-mono text-slate-400">HERO SUB-HEADLINE TEXT</label>
+              <textarea id="edit-hero-subtitle" rows="3" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyber-primary text-sm font-light resize-none"></textarea>
+            </div>
+
+            <div class="space-y-1.5 col-span-1 md:col-span-2">
+              <label class="text-xs font-mono text-slate-400">ABOUT PROFESSIONAL BIO</label>
+              <textarea id="edit-about-bio" rows="4" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyber-primary text-sm font-light resize-none"></textarea>
+            </div>
+
+            <div class="space-y-3">
+              <label class="text-xs font-mono text-slate-400 block">PROFILE IMAGE UPLOAD (COMPRESSED BASE64)</label>
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-xl overflow-hidden bg-cyber-darker border border-cyan-500/20 flex items-center justify-center">
+                  <img id="admin-profile-img-preview" src="" class="w-full h-full object-cover hidden">
+                  <i data-lucide="image" class="w-8 h-8 text-slate-600" id="admin-profile-img-placeholder"></i>
+                </div>
+                <div class="flex-1">
+                  <input type="file" id="edit-hero-image-file" accept="image/*" class="hidden">
+                  <button type="button" onclick="document.getElementById('edit-hero-image-file').click()" class="bg-cyan-950/40 hover:bg-cyan-900/40 text-cyber-primary text-xs font-orbitron font-bold border border-cyan-500/20 px-4 py-2.5 rounded-xl transition-all">
+                    UPLOAD COVER IMAGE
+                  </button>
+                  <p class="text-[10px] text-slate-500 font-mono mt-1">Images auto-compressed to optimize storage performance</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 md:col-span-1">
+              <!-- Custom CTAs edit options if desired -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="text-xs font-mono text-slate-400">CTA PRIMARY TEXT</label>
+                  <input type="text" id="edit-hero-cta-primary" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl px-3 py-2 text-white focus:outline-none text-xs">
+                </div>
+                <div class="space-y-1">
+                  <label class="text-xs font-mono text-slate-400">CTA SECONDARY TEXT</label>
+                  <input type="text" id="edit-hero-cta-secondary" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl px-3 py-2 text-white focus:outline-none text-xs">
+                </div>
+              </div>
+            </div>
+
+            <!-- About skills specific details modification -->
+            <div class="space-y-1.5 col-span-1 md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
+              <div class="space-y-1">
+                <label class="text-[10px] font-mono text-slate-400">MARKETING DESCRIPTION</label>
+                <textarea id="edit-about-marketing" rows="2" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-cyber-primary resize-none"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-mono text-slate-400">GRAPHIC DESIGN DESCRIPTION</label>
+                <textarea id="edit-about-design" rows="2" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-cyber-primary resize-none"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-mono text-slate-400">VIDEO EDITING DESCRIPTION</label>
+                <textarea id="edit-about-video" rows="2" class="w-full bg-cyber-bg/80 border border-cyan-500/20 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-cyber-primary resize-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="saveGlobalIdentity()" class="bg-gradient-to-r from-cyber-primary to-cyber-secondary hover:brightness-110 text-cyber-darker text-xs font-orbitron font-extrabold tracking-wider px-6 py-3 rounded-xl transition-all shadow-cyan-glow">
+              SAVE CONFIGURATION <i data-lucide="check" class="w-4 h-4 ml-1 inline-block"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SKILLS SYSTEM CRUD -->
+        <section class="glass-morphic rounded-2xl p-6 glow-border-cyan space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-500/15 pb-3">
+            <h2 class="text-lg font-orbitron font-bold text-cyber-primary flex items-center gap-2">
+              <i data-lucide="activity" class="w-5 h-5"></i> 2. SKILL DATA MANAGEMENT SYSTEM
+            </h2>
+            <button onclick="openSkillModal()" class="bg-cyan-950/50 hover:bg-cyan-900/50 text-cyber-primary hover:text-white border border-cyber-primary/30 hover:border-cyber-primary text-xs font-orbitron font-bold px-4 py-2 rounded-xl transition-all">
+              ADD NEW WEAPON
+            </button>
+          </div>
+
+          <!-- Skills list for editing -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-cyan-500/10 text-slate-400 font-mono text-xs">
+                  <th class="py-3 px-4">CATEGORY</th>
+                  <th class="py-3 px-4">SKILL NAME</th>
+                  <th class="py-3 px-4 text-center">LEVEL (%)</th>
+                  <th class="py-3 px-4 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-skills-tbody" class="divide-y divide-cyan-500/5 font-mono text-xs">
+                <!-- Dynamic skills rows go here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: PROJECT SYSTEM CRUD -->
+        <section class="glass-morphic rounded-2xl p-6 glow-border-cyan space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-500/15 pb-3">
+            <h2 class="text-lg font-orbitron font-bold text-cyber-primary flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5"></i> 3. PORTFOLIO WORK SHOWCASE DB
+            </h2>
+            <button onclick="openProjectModal()" class="bg-cyan-950/50 hover:bg-cyan-900/50 text-cyber-primary hover:text-white border border-cyber-primary/30 hover:border-cyber-primary text-xs font-orbitron font-bold px-4 py-2 rounded-xl transition-all">
+              DEPLOY NEW PROJECT
+            </button>
+          </div>
+
+          <!-- Projects grid for CRUD actions -->
+          <div id="admin-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Dynamic project list inside control dashboard goes here -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+
+    <!-- ==================== SKILL DIALOG OVERLAY ==================== -->
+    <div id="skill-dialog" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cyber-darker/90 backdrop-blur-md hidden">
+      <div class="glass-modal max-w-md w-full rounded-2xl p-6 sm:p-8 space-y-6">
+        <h3 id="skill-dialog-title" class="font-orbitron font-bold text-lg text-white tracking-wider border-b border-cyan-500/15 pb-2">ADD NEW SKILL WEAPON</h3>
+
+        <form id="skill-form" onsubmit="saveSkillSubmit(event)" class="space-y-4 font-sans">
+          <input type="hidden" id="skill-edit-id">
+
+          <div class="space-y-1">
+            <label class="text-[10px] font-mono tracking-widest text-slate-400">SKILL CLASSIFICATION</label>
+            <select id="skill-category" required class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2.5 px-4 rounded-xl focus:outline-none focus:border-cyber-primary text-sm">
+              <option value="AI & Prompt Engineering">AI & Prompt Engineering</option>
+              <option value="Web Development (HTML/CSS/JS)">Web Development (HTML/CSS/JS)</option>
+              <option value="Design">Design</option>
+              <option value="Startup Strategy">Startup Strategy</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] font-mono tracking-widest text-slate-400">SKILL NAME / BLUEPRINT</label>
+            <input type="text" id="skill-name" required placeholder="e.g. Frontend React Core" class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2.5 px-4 rounded-xl focus:outline-none focus:border-cyber-primary text-sm font-light">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] font-mono tracking-widest text-slate-400">SKILL EFFICIENCY LEVEL (%)</label>
+            <input type="number" id="skill-level" required min="10" max="100" placeholder="95" class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2.5 px-4 rounded-xl focus:outline-none focus:border-cyber-primary text-sm font-light">
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button type="button" onclick="closeSkillModal()" class="w-1/2 py-2.5 bg-cyan-950/40 border border-slate-700 text-slate-300 text-xs font-orbitron font-bold rounded-xl hover:bg-cyan-900/40">
+              ABORT
+            </button>
+            <button type="submit" class="w-1/2 py-2.5 bg-gradient-to-r from-cyber-primary to-cyber-secondary text-cyber-darker text-xs font-orbitron font-extrabold rounded-xl transition-all shadow-cyan-glow">
+              INITIALIZE SKILL
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ==================== PROJECT DIALOG OVERLAY ==================== -->
+    <div id="project-dialog" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cyber-darker/90 backdrop-blur-md hidden">
+      <div class="glass-modal max-w-lg w-full rounded-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+        <h3 id="project-dialog-title" class="font-orbitron font-bold text-lg text-white tracking-wider border-b border-cyan-500/15 pb-2">DEPLOY NEW PORTFOLIO DEPLOYMENT</h3>
+
+        <form id="project-form" onsubmit="saveProjectSubmit(event)" class="space-y-4 font-sans">
+          <input type="hidden" id="project-edit-id">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-[10px] font-mono tracking-widest text-slate-400">PROJECT TITLE</label>
+              <input type="text" id="project-title" required placeholder="Neo eCommerce" class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2 px-3 rounded-xl focus:outline-none focus:border-cyber-primary text-sm">
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[10px] font-mono tracking-widest text-slate-400">PROJECT CATEGORY</label>
+              <select id="project-category" required class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2 px-3 rounded-xl focus:outline-none focus:border-cyber-primary text-sm">
+                <option value="Web">Web</option>
+                <option value="Design">Design</option>
+                <option value="AI">AI</option>
+                <option value="Marketing">Marketing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] font-mono tracking-widest text-slate-400">PROJECT MISSION / DESCRIPTION</label>
+            <textarea id="project-desc" required rows="3" placeholder="Surgical breakdown of ecommerce layout and web assets..." class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2 px-3 rounded-xl focus:outline-none focus:border-cyber-primary text-sm resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-[10px] font-mono tracking-widest text-slate-400">LIVE WEBSITE LINK (OPTIONAL)</label>
+              <input type="url" id="project-live" placeholder="https://..." class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2 px-3 rounded-xl focus:outline-none focus:border-cyber-primary text-xs">
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[10px] font-mono tracking-widest text-slate-400">ATTACHED PDF FILE/LINK (OPTIONAL)</label>
+              <input type="text" id="project-pdf" placeholder="https://.../doc.pdf" class="w-full bg-cyber-bg/80 border border-cyan-500/25 text-white py-2 px-3 rounded-xl focus:outline-none focus:border-cyber-primary text-xs">
+            </div>
+          </div>
+
+          <!-- Project image slot -->
+          <div class="space-y-3">
+            <label class="text-[10px] font-mono tracking-widest text-slate-400 block">PROJECT BLUEPRINT COVER IMAGE</label>
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 rounded-xl overflow-hidden bg-cyber-darker border border-cyan-500/20 flex items-center justify-center">
+                <img id="project-img-preview" src="" class="w-full h-full object-cover hidden">
+                <i data-lucide="camera" class="w-8 h-8 text-slate-600" id="project-img-placeholder"></i>
+              </div>
+              <div class="flex-1">
+                <input type="file" id="project-image-file" accept="image/*" class="hidden">
+                <button type="button" onclick="document.getElementById('project-image-file').click()" class="bg-cyan-950/40 hover:bg-cyan-900/40 text-cyber-primary text-xs font-orbitron font-bold border border-cyan-500/20 px-4 py-2.5 rounded-xl transition-all">
+                  CHOOSE RECON COVER IMAGE
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-3 border-t border-cyan-500/15">
+            <button type="button" onclick="closeProjectModal()" class="w-1/2 py-2.5 bg-cyan-950/40 border border-slate-700 text-slate-300 text-xs font-orbitron font-bold rounded-xl hover:bg-cyan-900/40">
+              ABORT
+            </button>
+            <button type="submit" class="w-1/2 py-2.5 bg-gradient-to-r from-cyber-primary to-cyber-secondary text-cyber-darker text-xs font-orbitron font-extrabold rounded-xl transition-all shadow-cyan-glow">
+              DEPLOY ARTIFACT
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ==================== JS CONTROLLERS ==================== -->
+    <script>
+      // Storage and fallback data constants
+      const STORAGE_KEY = "abdullah_alhadi_portfolio_data_v3";
+
+      const DEFAULT_PORTFOLIO_DATA = {
+        hero: {
+          title: "Future Startup Builder & AI Developer",
+          subtitle: "Pioneering the intersection of artificial intelligence, high-performance web engineering, and digital growth strategy.",
+          ctaPrimaryText: "EXPLORE PROJECTS",
+          ctaSecondaryText: "GET IN TOUCH",
+          profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+        },
+        about: {
+          bio: "I am Abdullah Al Hadi, a multi-disciplinary tech builder and creator. I specialize in designing and engineering high-impact digital products, blending entry-level marketing expertise, creative graphic design, and cinematic video editing with solid, modern software engineering. My mission is to build solutions that define the future.",
+          marketing: "Strategic visual campaigns, social media growth, and content marketing designed to capture attention and drive conversion.",
+          design: "Premium UI/UX designs, modern vector graphics, and futuristic visual branding crafted with surgical precision.",
+          video: "Cinematic, high-energy video editing and premium post-production tailored for social channels and modern tech companies."
+        },
+        skills: [
+          { id: "s1", category: "AI & Prompt Engineering", name: "LLMs & Agentic Workflows", level: 95 },
+          { id: "s2", category: "AI & Prompt Engineering", name: "Advanced Prompting & RAG", level: 90 },
+          { id: "s3", category: "Web Development (HTML/CSS/JS)", name: "Frontend Architecture", level: 92 },
+          { id: "s4", category: "Web Development (HTML/CSS/JS)", name: "Tailwind CSS & Canvas Animations", level: 95 },
+          { id: "s5", category: "Design", name: "UI/UX & Glassmorphic Assets", level: 88 },
+          { id: "s6", category: "Design", name: "Vector Graphics & Cyber Branding", level: 85 },
+          { id: "s7", category: "Startup Strategy", name: "Growth Hacking & Brand Positioning", level: 90 }
+        ],
+        projects: [
+          {
+            id: "p1",
+            title: "AI Agentic Automation Suite",
+            category: "AI",
+            description: "An advanced, agentic automation framework utilizing GPT-4 and custom prompting to streamline standard customer support workflows.",
+            image: "https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=800&q=80",
+            liveLink: "https://github.com",
+            pdfLink: ""
+          },
+          {
+            id: "p2",
+            title: "Neo-Cyber eCommerce Platform",
+            category: "Web",
+            description: "A super-fast single page storefront built with standard HTML5, Tailwind, and local storage state persistence.",
+            image: "https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=800&q=80",
+            liveLink: "https://github.com",
+            pdfLink: ""
+          },
+          {
+            id: "p3",
+            title: "Futuristic Branding Mockups",
+            category: "Design",
+            description: "A complete vector and digital branding identity package designed for a high-end AI research startup.",
+            image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+            liveLink: "https://behance.net",
+            pdfLink: ""
+          },
+          {
+            id: "p4",
+            title: "Viral Tech Launch Campaign",
+            category: "Marketing",
+            description: "Comprehensive social media marketing strategy and copy drafting resulting in high organic user acquisition.",
+            image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+            liveLink: "",
+            pdfLink: "https://arxiv.org/pdf/2005.11401.pdf"
+          }
+        ],
+        contact: {
+          phone: "+8801723257754",
+          email: "abdullahalhadi325@gmail.com",
+          facebook: "https://www.facebook.com/share/19hDWHPCDY/",
+          instagram: "@abdullahalhadis",
+          telegram: "t.me/abdullahalhadis"
+        }
+      };
+
+      // App state
+      let portfolioState = {};
+
+      // Load data function
+      function loadPortfolioData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            portfolioState = JSON.parse(stored);
+            // Verify all objects are fully populated, otherwise fill in missing keys
+            portfolioState.hero = { ...DEFAULT_PORTFOLIO_DATA.hero, ...portfolioState.hero };
+            portfolioState.about = { ...DEFAULT_PORTFOLIO_DATA.about, ...portfolioState.about };
+            portfolioState.contact = { ...DEFAULT_PORTFOLIO_DATA.contact, ...portfolioState.contact };
+            if (!portfolioState.skills) portfolioState.skills = [...DEFAULT_PORTFOLIO_DATA.skills];
+            if (!portfolioState.projects) portfolioState.projects = [...DEFAULT_PORTFOLIO_DATA.projects];
+          } catch (e) {
+            console.error("Storage corrupted, reverting to defaults", e);
+            portfolioState = JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_DATA));
+          }
+        } else {
+          portfolioState = JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_DATA));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+        }
+      }
+
+      // Render Hero and About Sections
+      function renderStaticSections() {
+        document.getElementById('hero-title').innerText = portfolioState.hero.title;
+        document.getElementById('hero-subtitle').innerText = portfolioState.hero.subtitle;
+        document.getElementById('hero-img').src = portfolioState.hero.profileImage;
+
+        // CTAs
+        const primaryBtn = document.getElementById('hero-cta-primary');
+        const secondaryBtn = document.getElementById('hero-cta-secondary');
+        primaryBtn.innerHTML = `${portfolioState.hero.ctaPrimaryText} <i data-lucide="layers" class="w-4 h-4"></i>`;
+        secondaryBtn.innerHTML = `${portfolioState.hero.ctaSecondaryText} <i data-lucide="send" class="w-4 h-4"></i>`;
+
+        // About Description Fields
+        document.getElementById('about-bio').innerText = portfolioState.about.bio;
+        document.getElementById('about-marketing').innerText = portfolioState.about.marketing;
+        document.getElementById('about-design').innerText = portfolioState.about.design;
+        document.getElementById('about-video').innerText = portfolioState.about.video;
+
+        // Contact Section Links
+        document.getElementById('contact-whatsapp').href = `https://wa.me/${portfolioState.contact.phone.replace(/[^0-9]/g, '')}`;
+        document.getElementById('contact-phone').href = `tel:${portfolioState.contact.phone}`;
+        document.getElementById('contact-phone').querySelector('span:last-child').innerText = portfolioState.contact.phone;
+        document.getElementById('contact-email').href = `mailto:${portfolioState.contact.email}`;
+        document.getElementById('contact-email').querySelector('span:last-child').innerText = portfolioState.contact.email;
+        document.getElementById('contact-facebook').href = portfolioState.contact.facebook;
+        document.getElementById('contact-instagram').href = portfolioState.contact.instagram.startsWith('@') ? `https://instagram.com/${portfolioState.contact.instagram.replace('@', '')}` : portfolioState.contact.instagram;
+        document.getElementById('contact-instagram').querySelector('span:last-child').innerText = portfolioState.contact.instagram;
+        document.getElementById('contact-telegram').href = portfolioState.contact.telegram.startsWith('t.me') ? `https://${portfolioState.contact.telegram}` : portfolioState.contact.telegram;
+        document.getElementById('contact-telegram').querySelector('span:last-child').innerText = portfolioState.contact.telegram;
+
+        // Recreate icons
+        lucide.createIcons();
+      }
+
+      // Render Skills section grouped nicely
+      function renderSkills() {
+        const container = document.getElementById('skills-container');
+        container.innerHTML = "";
+
+        // Categories of skills
+        const categories = [
+          "AI & Prompt Engineering",
+          "Web Development (HTML/CSS/JS)",
+          "Design",
+          "Startup Strategy"
+        ];
+
+        // Grouping them beautifully
+        categories.forEach((cat, index) => {
+          const categorySkills = portfolioState.skills.filter(s => s.category === cat);
+          if (categorySkills.length === 0) return;
+
+          const isEven = index % 2 === 0;
+          const cardClass = isEven ? "glow-border-cyan" : "glow-border-emerald";
+          const iconClass = isEven ? "text-cyber-primary bg-cyan-500/10 border-cyan-500/20" : "text-cyber-secondary bg-emerald-500/10 border-emerald-500/20";
+          const barFillClass = isEven ? "bg-gradient-to-r from-cyan-500 to-cyber-primary shadow-neon-cyan" : "bg-gradient-to-r from-emerald-500 to-cyber-secondary shadow-neon-emerald";
+
+          let catIcon = "cpu";
+          if (cat.includes("Web")) catIcon = "code-2";
+          else if (cat.includes("Design")) catIcon = "palette";
+          else if (cat.includes("Strategy")) catIcon = "trending-up";
+
+          let skillsHTML = "";
+          categorySkills.forEach(skill => {
+            skillsHTML += `
+              <div class="space-y-1.5">
+                <div class="flex justify-between items-center text-xs font-mono">
+                  <span class="text-white font-medium">${skill.name}</span>
+                  <span class="${isEven ? 'text-cyber-primary' : 'text-cyber-secondary'} font-bold">${skill.level}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-cyber-bg/85 rounded-full overflow-hidden border border-white/5">
+                  <div class="progress-bar-fill h-full rounded-full ${barFillClass}" style="width: ${skill.level}%"></div>
+                </div>
+              </div>
+            `;
+          });
+
+          container.innerHTML += `
+            <div class="glass-morphic rounded-2xl p-6 sm:p-8 ${cardClass}">
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-10 h-10 border rounded-xl flex items-center justify-center shrink-0 ${iconClass}">
+                  <i data-lucide="${catIcon}" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-orbitron font-extrabold text-sm sm:text-base tracking-wider text-white">${cat.toUpperCase()}</h3>
+                  <span class="text-[9px] font-mono text-slate-500">SYS_FRAMEWORK.dat</span>
+                </div>
+              </div>
+              <div class="space-y-5">
+                ${skillsHTML}
+              </div>
+            </div>
+          `;
+        });
+
+        lucide.createIcons();
+      }
+
+      // Render Projects with dynamic filter selection
+      let currentActiveCategory = "all";
+
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        grid.innerHTML = "";
+
+        // Filter projects
+        const filtered = currentActiveCategory === "all"
+          ? portfolioState.projects
+          : portfolioState.projects.filter(p => p.category.toLowerCase() === currentActiveCategory.toLowerCase());
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-1 md:col-span-2 py-16 text-center text-slate-500 font-mono text-sm glass-morphic rounded-2xl glow-border-cyan">
+              <i data-lucide="archive-x" class="w-10 h-10 mx-auto mb-2 text-cyber-primary/40"></i>
+              NO DEPLOYMENTS REGISTERED IN THIS SECTOR
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        filtered.forEach((project, index) => {
+          const linksHTML = `
+            <div class="flex gap-3 pt-2">
+              ${project.liveLink ? `
+                <a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-cyber-primary hover:text-white font-orbitron font-bold text-[10px] tracking-widest hover:underline transition-colors">
+                  LIVE INTERFACE <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              ` : ''}
+              ${project.pdfLink ? `
+                <a href="${project.pdfLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-cyber-secondary hover:text-white font-orbitron font-bold text-[10px] tracking-widest hover:underline transition-colors">
+                  RECON REPORT (PDF) <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                </a>
+              ` : ''}
+            </div>
+          `;
+
+          grid.innerHTML += `
+            <div class="glass-morphic rounded-2xl overflow-hidden glow-border-cyan hover-scale-up group flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-video w-full overflow-hidden bg-cyber-darker border-b border-cyan-500/10">
+                  <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=800&q=80'">
+                  <div class="absolute top-3 left-3 bg-cyber-bg/90 backdrop-blur-md border border-cyan-500/30 text-[9px] font-mono font-bold text-cyber-primary px-2.5 py-1 rounded-md uppercase tracking-wider">
+                    ${project.category}
+                  </div>
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-lg font-orbitron font-extrabold text-white tracking-wider group-hover:text-cyber-primary transition-colors">${project.title}</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed font-light">${project.description}</p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-cyan-500/5 mt-auto">
+                ${linksHTML}
+              </div>
+            </div>
+          `;
+        });
+
+        lucide.createIcons();
+      }
+
+      function filterProjects(category) {
+        currentActiveCategory = category;
+
+        // Update button states
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          if (btn.getAttribute('data-category').toLowerCase() === category.toLowerCase()) {
+            btn.className = "filter-btn px-4 py-2 rounded-lg bg-cyber-primary text-cyber-darker transition-all border border-cyber-primary/20 shadow-cyan-glow";
+          } else {
+            btn.className = "filter-btn px-4 py-2 rounded-lg bg-cyan-950/40 text-slate-300 hover:text-cyber-primary hover:border-cyber-primary/40 transition-all border border-cyan-500/10";
+          }
+        });
+
+        renderProjects();
+      }
+
+      // SECURITY / PASSWORD GATING
+      const footerBrand = document.getElementById('footer-brand');
+      const passwordModal = document.getElementById('password-modal');
+      const passwordClose = document.getElementById('password-close');
+      const passwordForm = document.getElementById('password-form');
+      const passwordError = document.getElementById('password-error');
+      const adminDashboard = document.getElementById('admin-dashboard');
+      const adminLogoutBtn = document.getElementById('admin-logout-btn');
+
+      // Double-click/double-tap to trigger
+      let lastTap = 0;
+      function handleSecretTrigger() {
+        // Clear previous values
+        document.getElementById('admin-password-input').value = "";
+        passwordError.classList.add('hidden');
+
+        // Show modal with smooth transition
+        passwordModal.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      // Native double click
+      footerBrand.addEventListener('dblclick', handleSecretTrigger);
+
+      // Mobile friendly double tap
+      footerBrand.addEventListener('touchend', (e) => {
+        const currentTime = new Date().getTime();
+        const tapLength = currentTime - lastTap;
+        if (tapLength < 500 && tapLength > 0) {
+          handleSecretTrigger();
+          e.preventDefault();
+        }
+        lastTap = currentTime;
+      });
+
+      // Close password Gating
+      passwordClose.addEventListener('click', () => {
+        passwordModal.classList.add('opacity-0', 'pointer-events-none');
+      });
+
+      // Submit passcode
+      passwordForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredPassword = document.getElementById('admin-password-input').value;
+        if (enteredPassword === "HadiAdmin2026!") {
+          passwordModal.classList.add('opacity-0', 'pointer-events-none');
+          openAdminDashboard();
+        } else {
+          passwordError.classList.remove('hidden');
+          document.getElementById('admin-password-input').focus();
+        }
+      });
+
+      // Open beautiful full-screen overlay dashboard
+      function openAdminDashboard() {
+        adminDashboard.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden'); // Disable background scrolling
+
+        // Populating edit fields
+        document.getElementById('edit-hero-title').value = portfolioState.hero.title;
+        document.getElementById('edit-hero-subtitle').value = portfolioState.hero.subtitle;
+        document.getElementById('edit-hero-cta-primary').value = portfolioState.hero.ctaPrimaryText;
+        document.getElementById('edit-hero-cta-secondary').value = portfolioState.hero.ctaSecondaryText;
+        document.getElementById('edit-about-bio').value = portfolioState.about.bio;
+        document.getElementById('edit-about-marketing').value = portfolioState.about.marketing;
+        document.getElementById('edit-about-design').value = portfolioState.about.design;
+        document.getElementById('edit-about-video').value = portfolioState.about.video;
+
+        // Image previews
+        const profilePreview = document.getElementById('admin-profile-img-preview');
+        const profilePlaceholder = document.getElementById('admin-profile-img-placeholder');
+        if (portfolioState.hero.profileImage) {
+          profilePreview.src = portfolioState.hero.profileImage;
+          profilePreview.classList.remove('hidden');
+          profilePlaceholder.classList.add('hidden');
+        } else {
+          profilePreview.classList.add('hidden');
+          profilePlaceholder.classList.remove('hidden');
+        }
+
+        renderAdminSkills();
+        renderAdminProjects();
+        lucide.createIcons();
+      }
+
+      // Close Dashboard overlay
+      function closeAdminDashboard() {
+        adminDashboard.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      adminLogoutBtn.addEventListener('click', closeAdminDashboard);
+
+      // --- ADMIN PANEL EDIT OPERATIONS & CRUD SCRIPTS ---
+
+      // Image Compression Handler
+      function compressAndConvertImage(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            const MAX_SIZE = 800;
+            if (width > height) {
+              if (width > MAX_SIZE) {
+                height = Math.round((height * MAX_SIZE) / width);
+                width = MAX_SIZE;
+              }
+            } else {
+              if (height > MAX_SIZE) {
+                width = Math.round((width * MAX_SIZE) / height);
+                height = MAX_SIZE;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            // Compress quality (0.7) JPEG keeping sizes down to ~35KB
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            callback(dataUrl);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Hero Image Cover file load trigger
+      document.getElementById('edit-hero-image-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          compressAndConvertImage(file, (base64) => {
+            portfolioState.hero.profileImage = base64;
+            const preview = document.getElementById('admin-profile-img-preview');
+            preview.src = base64;
+            preview.classList.remove('hidden');
+            document.getElementById('admin-profile-img-placeholder').classList.add('hidden');
+          });
+        }
+      });
+
+      // Save global text and headline configurations
+      function saveGlobalIdentity() {
+        portfolioState.hero.title = document.getElementById('edit-hero-title').value;
+        portfolioState.hero.subtitle = document.getElementById('edit-hero-subtitle').value;
+        portfolioState.hero.ctaPrimaryText = document.getElementById('edit-hero-cta-primary').value;
+        portfolioState.hero.ctaSecondaryText = document.getElementById('edit-hero-cta-secondary').value;
+        portfolioState.about.bio = document.getElementById('edit-about-bio').value;
+        portfolioState.about.marketing = document.getElementById('edit-about-marketing').value;
+        portfolioState.about.design = document.getElementById('edit-about-design').value;
+        portfolioState.about.video = document.getElementById('edit-about-video').value;
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+        renderStaticSections();
+        alert("CRITICAL CORE CONFIGURATION WRITTEN SUCCESSFULLY // SYNCED");
+      }
+
+      // --- SKILL CRUD PANEL ---
+      const skillDialog = document.getElementById('skill-dialog');
+      const skillForm = document.getElementById('skill-form');
+
+      function renderAdminSkills() {
+        const tbody = document.getElementById('admin-skills-tbody');
+        tbody.innerHTML = "";
+
+        portfolioState.skills.forEach(skill => {
+          tbody.innerHTML += `
+            <tr class="border-b border-cyan-500/5 hover:bg-cyan-950/20">
+              <td class="py-3 px-4 font-bold text-white text-[11px]">${skill.category}</td>
+              <td class="py-3 px-4 text-slate-300 font-light">${skill.name}</td>
+              <td class="py-3 px-4 text-center font-bold text-cyber-primary">${skill.level}%</td>
+              <td class="py-3 px-4 text-right space-x-2">
+                <button onclick="editSkillClick('${skill.id}')" class="text-cyber-primary hover:text-white transition-colors p-1" title="Edit Skill"><i data-lucide="edit-2" class="w-4 h-4 inline-block"></i></button>
+                <button onclick="deleteSkillClick('${skill.id}')" class="text-red-400 hover:text-red-500 transition-colors p-1" title="Delete Skill"><i data-lucide="trash-2" class="w-4 h-4 inline-block"></i></button>
+              </td>
+            </tr>
+          `;
+        });
+        lucide.createIcons();
+      }
+
+      function openSkillModal() {
+        document.getElementById('skill-edit-id').value = "";
+        document.getElementById('skill-name').value = "";
+        document.getElementById('skill-level').value = "90";
+        document.getElementById('skill-category').selectedIndex = 0;
+        document.getElementById('skill-dialog-title').innerText = "ADD NEW SKILL WEAPON";
+        skillDialog.classList.remove('hidden');
+      }
+
+      function closeSkillModal() {
+        skillDialog.classList.add('hidden');
+      }
+
+      function editSkillClick(id) {
+        const skill = portfolioState.skills.find(s => s.id === id);
+        if (skill) {
+          document.getElementById('skill-edit-id').value = skill.id;
+          document.getElementById('skill-name').value = skill.name;
+          document.getElementById('skill-level').value = skill.level;
+          document.getElementById('skill-category').value = skill.category;
+          document.getElementById('skill-dialog-title').innerText = "MODIFY EXISTING WEAPON";
+          skillDialog.classList.remove('hidden');
+        }
+      }
+
+      function deleteSkillClick(id) {
+        if (confirm("ARE YOU SURE YOU WANT TO PURGE THIS SKILL WEAPON?")) {
+          portfolioState.skills = portfolioState.skills.filter(s => s.id !== id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+          renderAdminSkills();
+          renderSkills();
+        }
+      }
+
+      function saveSkillSubmit(e) {
+        e.preventDefault();
+        const id = document.getElementById('skill-edit-id').value;
+        const name = document.getElementById('skill-name').value;
+        const level = parseInt(document.getElementById('skill-level').value);
+        const category = document.getElementById('skill-category').value;
+
+        if (id) {
+          // Edit
+          const skillIndex = portfolioState.skills.findIndex(s => s.id === id);
+          if (skillIndex !== -1) {
+            portfolioState.skills[skillIndex] = { id, name, level, category };
+          }
+        } else {
+          // Create
+          const newId = "s" + Date.now();
+          portfolioState.skills.push({ id: newId, name, level, category });
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+        closeSkillModal();
+        renderAdminSkills();
+        renderSkills();
+      }
+
+      // --- PROJECTS CRUD PANEL ---
+      const projectDialog = document.getElementById('project-dialog');
+      const projectForm = document.getElementById('project-form');
+      let currentProjectImageBase64 = "";
+
+      // File loader for project images
+      document.getElementById('project-image-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          compressAndConvertImage(file, (base64) => {
+            currentProjectImageBase64 = base64;
+            const preview = document.getElementById('project-img-preview');
+            preview.src = base64;
+            preview.classList.remove('hidden');
+            document.getElementById('project-img-placeholder').classList.add('hidden');
+          });
+        }
+      });
+
+      function renderAdminProjects() {
+        const grid = document.getElementById('admin-projects-grid');
+        grid.innerHTML = "";
+
+        portfolioState.projects.forEach(project => {
+          grid.innerHTML += `
+            <div class="glass-morphic p-4 rounded-xl border border-cyan-500/10 flex gap-4 items-center justify-between">
+              <div class="flex gap-3 items-center min-w-0">
+                <img src="${project.image}" class="w-12 h-12 object-cover rounded-lg border border-cyan-500/15" onerror="this.src='https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=100&q=80'">
+                <div class="min-w-0">
+                  <h4 class="text-white font-orbitron font-bold text-xs truncate">${project.title}</h4>
+                  <span class="text-[9px] font-mono text-cyber-primary">${project.category.toUpperCase()}</span>
+                </div>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="editProjectClick('${project.id}')" class="text-cyber-primary hover:text-white p-2 border border-cyan-500/10 rounded-lg hover:bg-cyan-950/30 transition-colors"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                <button onclick="deleteProjectClick('${project.id}')" class="text-red-400 hover:text-red-500 p-2 border border-red-500/10 rounded-lg hover:bg-red-500/5 transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          `;
+        });
+        lucide.createIcons();
+      }
+
+      function openProjectModal() {
+        document.getElementById('project-edit-id').value = "";
+        document.getElementById('project-title').value = "";
+        document.getElementById('project-category').selectedIndex = 0;
+        document.getElementById('project-desc').value = "";
+        document.getElementById('project-live').value = "";
+        document.getElementById('project-pdf').value = "";
+
+        currentProjectImageBase64 = "https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=800&q=80"; // Default seed cover
+        document.getElementById('project-img-preview').classList.add('hidden');
+        document.getElementById('project-img-placeholder').classList.remove('hidden');
+        document.getElementById('project-dialog-title').innerText = "DEPLOY NEW PORTFOLIO DEPLOYMENT";
+
+        projectDialog.classList.remove('hidden');
+      }
+
+      function closeProjectModal() {
+        projectDialog.classList.add('hidden');
+      }
+
+      function editProjectClick(id) {
+        const project = portfolioState.projects.find(p => p.id === id);
+        if (project) {
+          document.getElementById('project-edit-id').value = project.id;
+          document.getElementById('project-title').value = project.title;
+          document.getElementById('project-category').value = project.category;
+          document.getElementById('project-desc').value = project.description;
+          document.getElementById('project-live').value = project.liveLink || "";
+          document.getElementById('project-pdf').value = project.pdfLink || "";
+
+          currentProjectImageBase64 = project.image;
+          const preview = document.getElementById('project-img-preview');
+          preview.src = project.image;
+          preview.classList.remove('hidden');
+          document.getElementById('project-img-placeholder').classList.add('hidden');
+
+          document.getElementById('project-dialog-title').innerText = "MODIFY DEPLOYMENT SPECIFICATIONS";
+          projectDialog.classList.remove('hidden');
+        }
+      }
+
+      function deleteProjectClick(id) {
+        if (confirm("ARE YOU SURE YOU WANT TO PERMANENTLY SCRAP THIS PROJECT DEPLOYMENT?")) {
+          portfolioState.projects = portfolioState.projects.filter(p => p.id !== id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+          renderAdminProjects();
+          renderProjects();
+        }
+      }
+
+      function saveProjectSubmit(e) {
+        e.preventDefault();
+        const id = document.getElementById('project-edit-id').value;
+        const title = document.getElementById('project-title').value;
+        const category = document.getElementById('project-category').value;
+        const description = document.getElementById('project-desc').value;
+        const liveLink = document.getElementById('project-live').value;
+        const pdfLink = document.getElementById('project-pdf').value;
+
+        if (id) {
+          // Edit
+          const pIndex = portfolioState.projects.findIndex(p => p.id === id);
+          if (pIndex !== -1) {
+            portfolioState.projects[pIndex] = { id, title, category, description, image: currentProjectImageBase64, liveLink, pdfLink };
+          }
+        } else {
+          // Create
+          const newId = "p" + Date.now();
+          portfolioState.projects.push({ id: newId, title, category, description, image: currentProjectImageBase64, liveLink, pdfLink });
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+        closeProjectModal();
+        renderAdminProjects();
+        renderProjects();
+      }
+
+
+      // App Initialization
+      window.addEventListener('DOMContentLoaded', () => {
+        loadPortfolioData();
+        renderStaticSections();
+        renderSkills();
+        renderProjects();
+
+        // Initialize mobile menu trigger actions
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        });
+
+        mobileMenuCloseBtn.addEventListener('click', () => {
+          mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+          });
+        });
+
+        // Sticky Navbar script
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 50) {
+            navbar.querySelector('.glass-morphic').classList.add('py-2', 'bg-cyber-darker/90');
+            navbar.querySelector('.glass-morphic').classList.remove('py-3.5');
+          } else {
+            navbar.querySelector('.glass-morphic').classList.remove('py-2', 'bg-cyber-darker/90');
+            navbar.querySelector('.glass-morphic').classList.add('py-3.5');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
